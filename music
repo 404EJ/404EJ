@@ -1,0 +1,302 @@
+# 404EJ — Static Music Site (GitHub + Vercel)
+
+This repo contains a simple static site you can drop into a GitHub repository and deploy on Vercel.
+
+Folder structure (what to upload to your repo):
+
+```
+/ (root)
+  ├─ index.html
+  ├─ playlist1.html
+  ├─ playlist2.html
+  ├─ styles.css
+  ├─ script.js
+  └─ assets/
+       ├─ playlist1/ (put 15 files named p1-track01.mp3 ... p1-track15.mp3)
+       └─ playlist2/ (put 15 files named p2-track01.mp3 ... p2-track15.mp3)
+```
+
+---
+
+<!-- FILE: index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>404EJ — Unreleased</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand">404EJ</h1>
+    <div class="controls">
+      <label class="switch">
+        <input id="themeToggle" type="checkbox">
+        <span class="slider"></span>
+      </label>
+      <button id="bgCycleBtn" class="btn-small">Change BG</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="subtitle">Two untitled playlists — click to open in a new tab</p>
+
+    <div class="playlists">
+      <a class="card" href="playlist1.html" target="_blank">
+        <h2>untitled</h2>
+        <p>15 tracks — click to open</p>
+      </a>
+
+      <a class="card" href="playlist2.html" target="_blank">
+        <h2>untitled 2</h2>
+        <p>15 tracks — click to open</p>
+      </a>
+    </div>
+
+    <footer class="note">
+      <p>Upload your mp3s into <code>/assets/playlist1/</code> and <code>/assets/playlist2/</code>, named <code>p1-track01.mp3</code>…<code>p1-track15.mp3</code> or update the audio srcs on the playlist pages.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- FILE: playlist1.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>untitled — 404EJ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="back">← Back</a>
+    <h1 class="brand">untitled</h1>
+    <div class="controls">
+      <label class="switch">
+        <input id="themeToggleLocal" type="checkbox">
+        <span class="slider"></span>
+      </label>
+      <button id="bgCycleBtnLocal" class="btn-small">Change BG</button>
+    </div>
+  </header>
+
+  <main class="container playlist">
+    <h2 class="playlist-title">untitled — 15 tracks</h2>
+    <div id="tracks" class="tracks-list"></div>
+  </main>
+
+  <script>
+    // Generate 15 track rows for playlist1
+    const tracksEl = document.getElementById('tracks');
+    for (let i=1;i<=15;i++){
+      const num = String(i).padStart(2,'0');
+      const filename = `assets/playlist1/p1-track${num}.mp3`;
+
+      const row = document.createElement('div');
+      row.className = 'track';
+      row.innerHTML = `
+        <div class="track-meta">
+          <div class="track-title">Track ${i}</div>
+          <div class="track-actions">
+            <audio controls preload="none">
+              <source src="${filename}" type="audio/mpeg">
+              Your browser does not support audio.
+            </audio>
+            <a class="btn-download" href="${filename}" download>Download</a>
+          </div>
+        </div>
+      `;
+      tracksEl.appendChild(row);
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- FILE: playlist2.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>untitled 2 — 404EJ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="back">← Back</a>
+    <h1 class="brand">untitled 2</h1>
+    <div class="controls">
+      <label class="switch">
+        <input id="themeToggleLocal2" type="checkbox">
+        <span class="slider"></span>
+      </label>
+      <button id="bgCycleBtnLocal2" class="btn-small">Change BG</button>
+    </div>
+  </header>
+
+  <main class="container playlist">
+    <h2 class="playlist-title">untitled 2 — 15 tracks</h2>
+    <div id="tracks2" class="tracks-list"></div>
+  </main>
+
+  <script>
+    // Generate 15 track rows for playlist2
+    const tracksEl2 = document.getElementById('tracks2');
+    for (let i=1;i<=15;i++){
+      const num = String(i).padStart(2,'0');
+      const filename = `assets/playlist2/p2-track${num}.mp3`;
+
+      const row = document.createElement('div');
+      row.className = 'track';
+      row.innerHTML = `
+        <div class="track-meta">
+          <div class="track-title">Track ${i}</div>
+          <div class="track-actions">
+            <audio controls preload="none">
+              <source src="${filename}" type="audio/mpeg">
+              Your browser does not support audio.
+            </audio>
+            <a class="btn-download" href="${filename}" download>Download</a>
+          </div>
+        </div>
+      `;
+      tracksEl2.appendChild(row);
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- FILE: styles.css -->
+:root{
+  --bg: #0b0b0b;
+  --card: #101010;
+  --muted: #9aa0a6;
+  --accent: #ff3b3b;
+  --text: #f1f1f1;
+}
+
+body{
+  margin:0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,var(--bg),#050505); color:var(--text);
+  min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+
+.site-header{
+  display:flex; align-items:center; justify-content:space-between; padding:18px 24px; gap:12px;
+}
+.brand{font-size:22px; margin:0}
+.container{max-width:1000px; margin:18px auto; padding:12px}
+.subtitle{color:var(--muted)}
+
+.playlists{display:flex; gap:18px; flex-wrap:wrap}
+.card{display:block; background:var(--card); padding:18px; border-radius:12px; width:calc(50% - 9px); color:var(--text); text-decoration:none}
+.card h2{margin:0 0 6px}
+.note{margin-top:18px; color:var(--muted)}
+
+.playlist-title{margin-top:0}
+.tracks-list{display:flex; flex-direction:column; gap:12px}
+.track{background:rgba(255,255,255,0.02); padding:10px; border-radius:8px; display:flex; align-items:center; justify-content:space-between}
+.track-meta{display:flex; align-items:center; justify-content:space-between; width:100%}
+.track-title{font-weight:600}
+.track-actions{display:flex; gap:12px; align-items:center}
+.btn-download{background:transparent; border:1px solid var(--muted); padding:8px 10px; border-radius:8px; color:var(--text); text-decoration:none}
+.btn-small{background:transparent; border:1px solid var(--muted); padding:6px 8px; border-radius:8px; color:var(--text)}
+.back{color:var(--muted); text-decoration:none; margin-right:12px}
+
+/* Toggle switch */
+.switch{position:relative; display:inline-block; width:44px; height:24px}
+.switch input{display:none}
+.slider{position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:rgba(255,255,255,0.08); border-radius:24px}
+.slider:before{content:''; position:absolute; height:18px; width:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:transform .2s}
+.switch input:checked + .slider{background:rgba(255,255,255,0.12)}
+.switch input:checked + .slider:before{transform:translateX(20px)}
+
+/* Background variations (cycled via JS) */
+.bg-0{background:linear-gradient(180deg,var(--bg),#050505)}
+.bg-1{background:linear-gradient(180deg,#071029,#000)}
+.bg-2{background:linear-gradient(180deg,#050205,#12000a)}
+
+/* Responsive */
+@media (max-width:700px){
+  .card{width:100%}
+  .track{flex-direction:column; gap:8px}
+  .track-actions{width:100%; justify-content:space-between}
+}
+
+
+<!-- FILE: script.js -->
+// Theme toggle + background cycle shared by pages
+(function(){
+  const toggle = document.getElementById('themeToggle') || document.getElementById('themeToggleLocal') || document.getElementById('themeToggleLocal2');
+  const bgBtn = document.getElementById('bgCycleBtn') || document.getElementById('bgCycleBtnLocal') || document.getElementById('bgCycleBtnLocal2');
+
+  // load theme
+  const theme = localStorage.getItem('404ej-theme') || 'dark';
+  if(theme === 'light') document.documentElement.style.setProperty('--bg','#f7f7f7'), document.documentElement.style.setProperty('--card','#ffffff'), document.documentElement.style.setProperty('--text','#0b0b0b'), document.documentElement.style.setProperty('--muted','#555');
+  if(toggle) toggle.checked = (theme==='light');
+
+  if(toggle){
+    toggle.addEventListener('change', ()=>{
+      if(toggle.checked){
+        // light
+        document.documentElement.style.setProperty('--bg','#f7f7f7');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--text','#0b0b0b');
+        document.documentElement.style.setProperty('--muted','#555');
+        localStorage.setItem('404ej-theme','light');
+      } else {
+        // dark
+        document.documentElement.style.setProperty('--bg','#0b0b0b');
+        document.documentElement.style.setProperty('--card','#101010');
+        document.documentElement.style.setProperty('--text','#f1f1f1');
+        document.documentElement.style.setProperty('--muted','#9aa0a6');
+        localStorage.setItem('404ej-theme','dark');
+      }
+    });
+  }
+
+  // background cycle
+  let bgIndex = parseInt(localStorage.getItem('404ej-bg')||'0',10);
+  function applyBg(i){
+    document.body.classList.remove('bg-0','bg-1','bg-2');
+    document.body.classList.add(`bg-${i}`);
+    localStorage.setItem('404ej-bg', String(i));
+  }
+  applyBg(bgIndex);
+
+  if(bgBtn){
+    bgBtn.addEventListener('click', ()=>{
+      bgIndex = (bgIndex+1) % 3;
+      applyBg(bgIndex);
+    });
+  }
+
+})();
+
+
+<!-- FILE: README.md -->
+# 404EJ — Static Music Site
+
+How to use:
+
+1. Create a new GitHub repo (public or private). Upload all files from this package into the repo root.
+2. Put your audio files into `assets/playlist1/` and `assets/playlist2/` using the naming shown (p1-track01.mp3 … p1-track15.mp3 and p2-track01.mp3 … p2-track15.mp3). If you use different names, edit the playlist pages and change the `filename` variables.
+3. On Vercel: Import the GitHub repo → Deploy (static site). Vercel will serve `index.html` at the root. 
+
+Notes:
+- GitHub raw file URLs are CORS-friendly for basic audio playback in many cases, but it's easiest to keep the audio files in the deployed repo under `assets/` so the paths in the playlist pages work out-of-the-box.
+- If you want inline editing (titles, images), I can modify the templates to include metadata JSON and show album art, etc.
+
+---
+
+Enjoy — the site is ready in this document. You can copy the files into your GitHub repo and deploy on Vercel.
